@@ -1,5 +1,6 @@
 package ma.enset.agent;
 
+import ma.enset.aspects.Cachable;
 import ma.enset.aspects.Log;
 import ma.enset.strategy.DefaultStrategy;
 import ma.enset.strategy.NotificationStrategy;
@@ -74,6 +75,7 @@ public class Agent implements Observable, Observer {
     }
 
     @Log
+    @Cachable
     public Transaction getMaxTransaction() {
         return transactions.stream()
                 .max(Comparator.comparingDouble(Transaction::getMontant))
