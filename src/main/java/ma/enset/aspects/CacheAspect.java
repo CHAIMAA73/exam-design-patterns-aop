@@ -12,8 +12,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Aspect
-// Ordre des aspects : LogAspect s'exécute autour de CacheAspect (il mesure aussi la durée d'une lecture en cache)
-@DeclarePrecedence("ma.enset.aspects.LogAspect, ma.enset.aspects.CacheAspect")
+// Ordre des aspects : la sécurité est vérifiée en premier, puis LogAspect (qui mesure aussi la durée d'une lecture en cache)
+@DeclarePrecedence("ma.enset.aspects.SecurityAspect, ma.enset.aspects.LogAspect, ma.enset.aspects.CacheAspect")
 public class CacheAspect {
     // Un cache par objet : objet -> (méthode + arguments -> résultat)
     private final Map<Object, Map<String, Object>> cache = new HashMap<>();
