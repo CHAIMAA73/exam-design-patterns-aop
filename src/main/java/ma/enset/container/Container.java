@@ -1,6 +1,7 @@
 package ma.enset.container;
 
 import ma.enset.agent.Agent;
+import ma.enset.aspects.Log;
 import ma.enset.display.Hdmi;
 
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ public class Container {
     }
 
     // ===== Gestion des agents =====
+    @Log
     public void addAgent(Agent agent) {
         agents.put(agent.getName(), agent);
     }
@@ -56,6 +58,7 @@ public class Container {
     }
 
     // Le conteneur délègue l'affichage de son état aux afficheurs branchés
+    @Log
     public void afficher() {
         StringBuilder etat = new StringBuilder("Container : " + agents.size() + " agent(s)\n");
         for (Agent agent : agents.values()) {

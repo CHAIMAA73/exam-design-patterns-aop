@@ -1,5 +1,6 @@
 package ma.enset.agent;
 
+import ma.enset.aspects.Log;
 import ma.enset.strategy.DefaultStrategy;
 import ma.enset.strategy.NotificationStrategy;
 import ma.enset.transaction.Transaction;
@@ -61,6 +62,7 @@ public class Agent implements Observable, Observer {
     }
 
     // ===== Opérations de l'agent =====
+    @Log
     public void addTransaction(Transaction transaction) {
         transactions.add(transaction);
         notifyObservers(new NotificationEvent(name, transaction));
@@ -71,6 +73,7 @@ public class Agent implements Observable, Observer {
         transactions.forEach(t -> System.out.println("   - " + t));
     }
 
+    @Log
     public Transaction getMaxTransaction() {
         return transactions.stream()
                 .max(Comparator.comparingDouble(Transaction::getMontant))
